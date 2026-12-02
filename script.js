@@ -10,7 +10,9 @@ document.querySelectorAll("form.signup").forEach((form) => {
       .then(() => {
         // Link this visitor's browser to their email in Brevo.
         window.Brevo = window.Brevo || [];
-        Brevo.push(["identify", { identifiers: { email_id: email } }]);
+        Brevo.push(function () {
+          Brevo.identify({ identifiers: { email_id: email } });
+        });
         form.hidden = true;
         document.getElementById(form.dataset.thanks).hidden = false;
       })
