@@ -8,8 +8,7 @@ document.querySelectorAll("form.signup").forEach((form) => {
     const email = new FormData(form).get("EMAIL");
     fetch(form.action, { method: "POST", mode: "no-cors", body: new FormData(form) })
       .then(() => {
-        // Make sure the tracker is loaded so this visitor is linked to their email.
-        if (window.loadBrevo) window.loadBrevo();
+        // Link this visitor's browser to their email in Brevo.
         window.Brevo = window.Brevo || [];
         Brevo.push(["identify", { identifiers: { email_id: email } }]);
         form.hidden = true;
