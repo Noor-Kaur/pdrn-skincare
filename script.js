@@ -5,8 +5,12 @@ document.getElementById("year").textContent = new Date().getFullYear();
 document.querySelectorAll("form.signup").forEach((form) => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    const email = new FormData(form).get("EMAIL");
     fetch(form.action, { method: "POST", mode: "no-cors", body: new FormData(form) })
       .then(() => {
+        window.Brevo = window.Brevo || [];
+        Brevo.push(["identify", { identifiers: { email_id: email } }]);
+        Brevo.push(["track", "page_view", { url: location.href }]);
         form.hidden = true;
         document.getElementById(form.dataset.thanks).hidden = false;
       })
